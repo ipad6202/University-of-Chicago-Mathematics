@@ -1,0 +1,275 @@
+\documentclass[11pt,openany]{book}
+
+\newcommand{\booktitle}{Honors Analysis II}
+\newcommand{\booksubtitle}{Hilbert, Banach, and Beyond}
+\newcommand{\bookauthor}{Sam Beilis}
+\newcommand{\bookyear}{2026}
+
+
+\usepackage[
+  inner=1.15in,
+  outer=0.95in,
+  top=1in,
+  bottom=1in,
+  headheight=22pt
+]{geometry}
+\usepackage{kpfonts}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{tikz-cd}
+
+\usepackage[dvipsnames]{xcolor}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+% Soft maroon on cream
+\definecolor{Maroon}{HTML}{7A3E4A}      % main color (soft maroon)
+\definecolor{RoseMaroon}{HTML}{C29AA0}  % dusty rose accent for labels and rules
+\definecolor{RoseFrame}{HTML}{D6B6B9}   % title bars of definition and problem boxes
+\definecolor{BlushRule}{HTML}{DCC7C5}   % light frames
+\definecolor{BlushCream}{HTML}{FAF3EF}  % definition and problem boxes
+\definecolor{WarmCream}{HTML}{F6EEE7}   % example boxes and chapter abstracts
+\definecolor{SandRule}{HTML}{E8DDD4}    % header rule and remark frames
+\definecolor{InkBrown}{HTML}{4A3F40}    % body text
+\definecolor{CardCream}{HTML}{FFFDF9}   % remark and solution backgrounds
+\definecolor{Cream}{HTML}{FCF9F2}       % page background (light cream)
+\pagecolor{Cream}
+
+\hypersetup{
+  pdftitle={\booktitle},
+  pdfauthor={\bookauthor},
+  colorlinks=true,
+  linkcolor=Maroon,
+  urlcolor=RoseMaroon,
+  citecolor=Maroon
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65\baselineskip}
+\setlist{nosep,leftmargin=2em}
+\color{InkBrown}
+\raggedbottom
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\color{Maroon}\nouppercase{\leftmark}}
+\fancyhead[RO]{\small\color{Maroon}\nouppercase{\rightmark}}
+\fancyhead[LO,RE]{\small\scshape\booktitle}
+\fancyfoot[LE,RO]{\color{Maroon}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{%
+  \hbox to\headwidth{\color{SandRule}\leaders\hrule height\headrulewidth\hfill}}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter.\ #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\ #1}}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\color{Maroon}\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries}
+  {\color{RoseMaroon}\Large\scshape\chaptertitlename\ \thechapter}
+  {0.65em}
+  {\color{Maroon}\fontsize{30}{35}\selectfont}
+  [\vspace{0.7em}{\color{RoseMaroon}\titlerule}]
+
+\titleformat{name=\chapter,numberless}[display]
+  {\normalfont\bfseries}
+  {}
+  {0pt}
+  {\color{Maroon}\fontsize{30}{35}\selectfont}
+  [\vspace{0.7em}{\color{RoseMaroon}\titlerule}]
+
+\titlespacing*{\chapter}{0pt}{-20pt}{22pt}
+
+\titleformat{\section}
+  {\Large\bfseries\color{Maroon}}
+  {\thesection}{0.65em}{}
+\titleformat{\subsection}
+  {\large\bfseries\color{RoseMaroon}}
+  {\thesubsection}{0.65em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{Maroon}}
+  {\thesubsubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .4ex}{0.7ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .3ex}{0.5ex}
+
+\newtheoremstyle{prismplain}
+  {8pt}{8pt}{\itshape}{}{}{.}{0.55em}
+  {\color{Maroon}\bfseries #1~#2\thmnote{ \normalfont\itshape(#3)}}
+\theoremstyle{prismplain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\renewcommand{\proofname}{\color{Maroon}Proof}
+
+\newtheoremstyle{prismclaim}
+  {8pt}{8pt}{\itshape}{}{}{.}{0.55em}
+  {\color{Maroon}\bfseries #1\thmnote{ \normalfont\itshape(#3)}}
+\theoremstyle{prismclaim}
+\newtheorem*{claim}{Claim}
+\newtheorem*{subclaim}{Subclaim}
+\newenvironment{subproof}{\begin{proof}[\color{Maroon}Proof of Subclaim]}{\end{proof}}
+
+\newcounter{casenum}
+\newenvironment{casework}{\setcounter{casenum}{0}\par}{\par}
+\NewDocumentCommand{\case}{o}{\par\refstepcounter{casenum}\noindent{\color{Maroon}\bfseries Case \thecasenum%
+  \IfValueT{#1}{\ \normalfont\itshape(#1)}.}\ }
+
+\newtcolorbox[auto counter,number within=chapter]{definitionbox}[1][]{
+  enhanced,
+  breakable,
+  colback=BlushCream,
+  colframe=RoseFrame,
+  boxrule=0.35pt,
+  leftrule=3pt,
+  arc=0pt,
+  left=9pt,right=9pt,top=7pt,bottom=7pt,
+  before skip=10pt,after skip=10pt,
+  fonttitle=\bfseries\color{Maroon},
+  title={Definition~\thetcbcounter%
+    \if\relax\detokenize{#1}\relax\else\ --- #1\fi}
+}
+
+\newtcolorbox{examplebox}[1][Example]{
+  enhanced,
+  breakable,
+  colback=WarmCream,
+  colframe=BlushRule,
+  boxrule=0.35pt,
+  arc=1.5mm,
+  left=9pt,right=9pt,top=7pt,bottom=7pt,
+  before skip=10pt,after skip=10pt,
+  fonttitle=\bfseries\color{Maroon},
+  title=#1
+}
+
+\newtcolorbox{asidebox}[1][Remark]{
+  enhanced,
+  breakable,
+  colback=CardCream,
+  colframe=SandRule,
+  boxrule=0.4pt,
+  arc=1.5mm,
+  left=9pt,right=9pt,top=7pt,bottom=7pt,
+  before skip=10pt,after skip=10pt,
+  fonttitle=\bfseries\color{RoseMaroon},
+  title=#1
+}
+
+\newtcolorbox[auto counter,number within=chapter]{problembox}[1][]{
+  enhanced,
+  breakable,
+  colback=BlushCream,
+  colframe=RoseFrame,
+  boxrule=0.45pt,
+  arc=2mm,
+  left=10pt,right=10pt,top=8pt,bottom=8pt,
+  before skip=14pt,after skip=12pt,
+  fonttitle=\bfseries\color{Maroon},
+  title={Problem~\thetcbcounter%
+    \if\relax\detokenize{#1}\relax\else\ --- #1\fi}
+}
+
+\newtcolorbox{exercisebox}[1][Exercises]{
+  enhanced,
+  breakable,
+  colback=BlushCream,
+  colframe=RoseFrame,
+  boxrule=0.45pt,
+  arc=2mm,
+  left=10pt,right=10pt,top=8pt,bottom=8pt,
+  before skip=14pt,after skip=12pt,
+  fonttitle=\bfseries\color{Maroon},
+  title=#1
+}
+
+\makeatletter
+\newtcolorbox{solutionbox}[1][Solution]{
+  enhanced,
+  colback=CardCream,
+  colframe=BlushRule,
+  boxrule=0.35pt,
+  leftrule=2.5pt,
+  arc=0pt,
+  left=9pt,right=9pt,top=6pt,bottom=6pt,
+  before skip=8pt,after skip=8pt,
+  fontupper=\color{InkBrown},
+  detach title,
+  coltitle=Maroon,
+  fonttitle=\bfseries\scshape,
+  before upper={\tcbtitle\par\smallskip\@minipagetrue},
+  title=#1
+}
+\makeatother
+
+\newtcolorbox{chapterabstract}{
+  enhanced,
+  colback=WarmCream,
+  colframe=BlushRule,
+  boxrule=0pt,
+  leftrule=3pt,
+  arc=0pt,
+  left=11pt,right=11pt,top=8pt,bottom=8pt,
+  before skip=6pt,after skip=18pt
+}
+
+\newcommand{\ornamentrule}{%
+  \begin{center}
+    \color{RoseMaroon}
+    \rule{0.28\textwidth}{0.5pt}\hspace{0.8em}$\diamond$\hspace{0.8em}%
+    \rule{0.28\textwidth}{0.5pt}
+  \end{center}}
+
+\newcommand{\chapteropening}[2]{%
+  \chapter{#1}
+  \begin{center}
+    \begin{minipage}{0.76\textwidth}
+      \centering\large\itshape #2
+    \end{minipage}
+  \end{center}
+  \ornamentrule
+  \vspace{0.8em}
+}
+
+\begin{document}
+\frontmatter
+
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{center}
+    \vspace*{0.12\textheight}
+    {\color{RoseMaroon}\Large\scshape Sam's Notes in Mathematics\par}
+    \vspace{1.4em}
+    {\color{Maroon}\fontsize{38}{44}\selectfont\bfseries
+      \booktitle\par}
+    \vspace{1em}
+    {\color{InkBrown}\Large\itshape\booksubtitle\par}
+    \vspace{2em}
+    \ornamentrule
+    \vfill
+    {\Large\bookauthor\par}
+    \vspace{0.7em}
+    {\color{Maroon}\bookedition\par}
+    \vspace{0.3em}
+    {\color{RoseMaroon}\bookyear\par}
+    \vspace*{0.08\textheight}
+  \end{center}
+\end{titlepage}
+
+\tableofcontents
+
+\mainmatter
+
+\chapter{Tuesday, Dec 15: Preparing For War}
+
+\end{document}
